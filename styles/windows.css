@@ -1,0 +1,239 @@
+/* Microsoft 2000s Desktop - Window Chrome */
+
+.window {
+  position: fixed;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 
+    3px 3px 6px rgba(0,0,0,0.5),
+    inset 1px 1px 0 rgba(255,255,255,0.5);
+  display: none;
+  flex-direction: column;
+  min-width: 300px;
+  min-height: 200px;
+  z-index: 10;
+}
+
+.window.visible {
+  display: flex;
+}
+
+.window.minimized {
+  display: none;
+}
+
+.window.maximized {
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: calc(100% - 30px) !important;
+  max-width: 100%;
+  max-height: calc(100vh - 30px);
+}
+
+/* Title Bar */
+.window-titlebar {
+  height: 22px;
+  background: linear-gradient(90deg, #0a246a 0%, #0054e3 15%, #1a5ae8 50%, #0054e3 85%, #0a246a 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  cursor: move;
+  flex-shrink: 0;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.window-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.window-title {
+  flex: 1;
+  font-size: 11px;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.win-btn {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #808080;
+  background: linear-gradient(180deg, #e8e8e8 0%, #c0c0c0 50%, #a8a8a8 100%);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 #fff, 1px 1px 0 #606060;
+  transition: all 0.1s ease;
+}
+
+.win-btn:hover {
+  background: linear-gradient(180deg, #f5f5f5 0%, #d4d0c8 50%, #c0c0c0 100%);
+}
+
+.win-btn:active {
+  background: linear-gradient(180deg, #a0a0a0 0%, #c0c0c0 100%);
+  box-shadow: inset 1px 1px 2px #606060;
+}
+
+.win-btn.minimize::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 3px;
+  right: 3px;
+  height: 1px;
+  background: #000;
+}
+
+.win-btn.maximize::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border: 1px solid #000;
+}
+
+.win-btn.close::before,
+.win-btn.close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  right: 3px;
+  height: 1px;
+  background: #000;
+  transform: rotate(45deg);
+}
+
+.win-btn.close::after {
+  transform: rotate(-45deg);
+}
+
+/* Window Content */
+.window-content {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  background: #ffffff;
+  border: 2px solid;
+  border-color: #404040 #fff #fff #404040;
+  border-top: none;
+  margin: 0 3px 3px 3px;
+  box-shadow: inset 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Classic scrollbar styling */
+.window-content::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.window-content::-webkit-scrollbar-track {
+  background: #c0c0c0;
+  border: 1px solid #808080;
+}
+
+.window-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c0c0c0 0%, #a0a0a0 50%, #808080 100%);
+  border: 1px solid #606060;
+  box-shadow: inset 0 0 0 1px #e0e0e0;
+}
+
+.window-content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #d0d0d0 0%, #b0b0b0 50%, #909090 100%);
+}
+
+.window-content::-webkit-scrollbar-corner {
+  background: #c0c0c0;
+  border: 1px solid #808080;
+}
+
+.window-content h2 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: #000080;
+}
+
+.window-content h3 {
+  font-size: 12px;
+  margin: 12px 0 6px;
+}
+
+.window-content h4 {
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.window-content p {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.window-content ul {
+  margin-left: 20px;
+  margin-bottom: 12px;
+}
+
+.window-content li {
+  margin-bottom: 6px;
+}
+
+.window-content a {
+  color: #0000ff;
+  text-decoration: underline;
+}
+
+.window-content a:hover {
+  color: #000080;
+}
+
+/* Content-specific */
+.content-about .about-photo {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #e8e8e8 0%, #d4d0c8 50%, #c8c4bc 100%);
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  margin-bottom: 12px;
+  box-shadow: inset 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.article-list li,
+.project-list li,
+.reading-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #d4d0c8;
+  transition: background 0.15s ease;
+}
+
+.article-list li:hover,
+.project-list li:hover,
+.reading-list li:hover {
+  background: rgba(0, 0, 128, 0.05);
+  margin: 0 -8px;
+  padding: 8px;
+}
+
+.article-list li:last-child,
+.project-list li:last-child,
+.reading-list li:last-child {
+  border-bottom: none;
+}

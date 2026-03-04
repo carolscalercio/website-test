@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Desktop</title>
+  <link rel="stylesheet" href="styles/desktop.css">
+  <link rel="stylesheet" href="styles/windows.css">
+  <link rel="stylesheet" href="styles/paint.css">
+  <link rel="stylesheet" href="styles/mixtapes.css">
+</head>
+<body>
+  <div class="desktop">
+    <!-- Desktop Icons -->
+    <div class="desktop-icons">
+      <div class="desktop-icon" data-window="about">
+        <div class="icon-image icon-computer"></div>
+        <span class="icon-label">About Me</span>
+      </div>
+      <div class="desktop-icon" data-window="writing">
+        <div class="icon-image icon-document"></div>
+        <span class="icon-label">Writing</span>
+      </div>
+      <div class="desktop-icon" data-window="tinkering">
+        <div class="icon-image icon-tinkering"></div>
+        <span class="icon-label">Tinkering</span>
+      </div>
+      <div class="desktop-icon" data-window="readings">
+        <div class="icon-image icon-folder"></div>
+        <span class="icon-label">Readings</span>
+      </div>
+      <div class="desktop-icon" data-window="mixtapes">
+        <div class="icon-image icon-mixtapes"></div>
+        <span class="icon-label">Mixtapes</span>
+      </div>
+    </div>
+
+    <!-- Content Windows -->
+    <div class="window" id="window-about" data-window="about">
+      <div class="window-titlebar">
+        <span class="window-icon">📁</span>
+        <span class="window-title">About Me</span>
+        <div class="window-controls">
+          <button class="win-btn minimize" aria-label="Minimize"></button>
+          <button class="win-btn maximize" aria-label="Maximize"></button>
+          <button class="win-btn close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-content">
+        <div class="content-about">
+          <div class="about-photo"></div>
+          <h2>About Me</h2>
+          <p>Welcome to my corner of the internet. I'm a creative soul who enjoys writing, tinkering with projects, and getting lost in good books.</p>
+          <p>This site is my digital playground—a place where I can experiment, share ideas, and connect with like-minded folks.</p>
+          <h3>Find me</h3>
+          <ul>
+            <li><a href="mailto:hello@example.com">Email</a></li>
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="window" id="window-writing" data-window="writing">
+      <div class="window-titlebar">
+        <span class="window-icon">📄</span>
+        <span class="window-title">Writing</span>
+        <div class="window-controls">
+          <button class="win-btn minimize" aria-label="Minimize"></button>
+          <button class="win-btn maximize" aria-label="Maximize"></button>
+          <button class="win-btn close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-content">
+        <div class="content-writing">
+          <h2>Writing</h2>
+          <ul class="article-list">
+            <li>
+              <h4><a href="#">On Building Things Slowly</a></h4>
+              <p>A reflection on the joy of incremental progress and why rushing rarely pays off.</p>
+            </li>
+            <li>
+              <h4><a href="#">The Art of Reading in the Digital Age</a></h4>
+              <p>How I balance screens and paper, and why both matter.</p>
+            </li>
+            <li>
+              <h4><a href="#">Tinkering as a Form of Learning</a></h4>
+              <p>Lessons from breaking things and putting them back together.</p>
+            </li>
+            <li>
+              <h4><a href="#">Placeholder: Future Essay</a></h4>
+              <p>More thoughts to come. Stay tuned.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="window" id="window-tinkering" data-window="tinkering">
+      <div class="window-titlebar">
+        <span class="window-icon">🔧</span>
+        <span class="window-title">Tinkering</span>
+        <div class="window-controls">
+          <button class="win-btn minimize" aria-label="Minimize"></button>
+          <button class="win-btn maximize" aria-label="Maximize"></button>
+          <button class="win-btn close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-content">
+        <div class="content-tinkering">
+          <h2>Tinkering</h2>
+          <p>Projects, experiments, and things I've built or am building.</p>
+          <ul class="project-list">
+            <li>
+              <h4><a href="#">This Website</a></h4>
+              <p>A Windows 2000s-style desktop built with vanilla HTML, CSS, and JavaScript.</p>
+            </li>
+            <li>
+              <h4><a href="#">Project Placeholder</a></h4>
+              <p>Description of a future project or experiment.</p>
+            </li>
+            <li>
+              <h4><a href="#">Another Idea</a></h4>
+              <p>Something I'm curious about and want to explore.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="window" id="window-readings" data-window="readings">
+      <div class="window-titlebar">
+        <span class="window-icon">📖</span>
+        <span class="window-title">Readings</span>
+        <div class="window-controls">
+          <button class="win-btn minimize" aria-label="Minimize"></button>
+          <button class="win-btn maximize" aria-label="Maximize"></button>
+          <button class="win-btn close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-content">
+        <div class="content-readings">
+          <h2>Readings</h2>
+          <p>Books and articles I've enjoyed or am currently reading.</p>
+          <ul class="reading-list">
+            <li><strong>Currently reading:</strong> <em>Placeholder Book Title</em> by Author Name</li>
+            <li><strong>Recently finished:</strong> <em>Another Great Book</em> by Another Author</li>
+            <li><strong>On the list:</strong> <em>Future Read</em> by Future Author</li>
+            <li><strong>Article:</strong> <a href="#">Interesting article I liked</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paint Window -->
+    <div class="window paint-window" id="window-paint" data-window="paint">
+      <div class="window-titlebar">
+        <span class="window-icon paint-icon"></span>
+        <span class="window-title">untitled - Paint</span>
+        <div class="window-controls">
+          <button class="win-btn minimize" aria-label="Minimize"></button>
+          <button class="win-btn maximize" aria-label="Maximize"></button>
+          <button class="win-btn close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="paint-menubar">
+        <span>File</span>
+        <span>Edit</span>
+        <span>View</span>
+        <span>Image</span>
+        <span>Colors</span>
+        <span>Help</span>
+      </div>
+      <div class="paint-body">
+        <div class="paint-toolbar">
+          <div class="paint-tool selected" data-tool="pencil" title="Pencil - thin line"></div>
+          <div class="paint-tool" data-tool="brush" title="Brush - thick strokes"></div>
+          <div class="paint-tool" data-tool="eraser" title="Eraser - remove drawn lines"></div>
+          <button type="button" class="paint-clear-btn" id="paint-clear-btn" title="New - clear canvas">New</button>
+          <div class="brush-sizes">
+            <button type="button" class="brush-size-btn" data-size="4" title="Small brush">S</button>
+            <button type="button" class="brush-size-btn active" data-size="8" title="Medium brush">M</button>
+            <button type="button" class="brush-size-btn" data-size="16" title="Large brush">L</button>
+          </div>
+          <div class="paint-colors">
+            <div class="color-box foreground" style="background: #000"></div>
+            <div class="color-box background" style="background: #fff"></div>
+          </div>
+        </div>
+        <div class="paint-canvas-container">
+          <canvas id="paint-canvas" width="320" height="240"></canvas>
+        </div>
+      </div>
+      <div class="paint-palette">
+        <div class="paint-palette-colors">
+          <div class="palette-color" data-color="#000000" style="background:#000"></div>
+          <div class="palette-color" data-color="#ffffff" style="background:#fff"></div>
+          <div class="palette-color" data-color="#808080" style="background:#808080"></div>
+          <div class="palette-color" data-color="#c0c0c0" style="background:#c0c0c0"></div>
+          <div class="palette-color" data-color="#800000" style="background:#800000"></div>
+          <div class="palette-color" data-color="#ff0000" style="background:#ff0000"></div>
+          <div class="palette-color" data-color="#808000" style="background:#808000"></div>
+          <div class="palette-color" data-color="#ffff00" style="background:#ffff00"></div>
+          <div class="palette-color" data-color="#008000" style="background:#008000"></div>
+          <div class="palette-color" data-color="#00ff00" style="background:#00ff00"></div>
+          <div class="palette-color" data-color="#008080" style="background:#008080"></div>
+          <div class="palette-color" data-color="#00ffff" style="background:#00ffff"></div>
+          <div class="palette-color" data-color="#000080" style="background:#000080"></div>
+          <div class="palette-color" data-color="#0000ff" style="background:#0000ff"></div>
+          <div class="palette-color" data-color="#800080" style="background:#800080"></div>
+          <div class="palette-color" data-color="#ff00ff" style="background:#ff00ff"></div>
+        </div>
+      </div>
+      <div class="paint-statusbar">For Help, click Help Topics on the Help Menu.</div>
+    </div>
+
+    <!-- Mixtapes Window -->
+    <div class="window mixtapes-window" id="window-mixtapes" data-window="mixtapes">
+      <div class="window-titlebar">
+        <span class="window-icon">&#9835;</span>
+        <span class="window-title">Mixtapes</span>
+        <div class="window-controls">
+          <button class="win-btn minimize" aria-label="Minimize"></button>
+          <button class="win-btn maximize" aria-label="Maximize"></button>
+          <button class="win-btn close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-content mixtapes-content">
+        <div class="boombox">
+          <div class="boombox-grille"></div>
+          <div class="boombox-body">
+            <div class="record-list" id="mixtapes-record-list"></div>
+            <div class="player-area">
+              <div class="player-display" id="mixtapes-player-display">
+                <iframe id="mixtapes-youtube-embed" title="YouTube" style="display:none;" class="youtube-audio-only"></iframe>
+                <audio id="mixtapes-audio" style="display:none;" controls></audio>
+                <p class="player-placeholder" id="mixtapes-placeholder">Choose a record</p>
+                <p class="player-now-playing" id="mixtapes-now-playing" style="display:none;"></p>
+              </div>
+              <div class="player-controls">
+                <button type="button" class="boombox-btn play-btn" id="mixtapes-play" disabled>Play</button>
+                <button type="button" class="boombox-btn pause-btn" id="mixtapes-pause" disabled>Pause</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+      <button class="start-button" id="start-button">
+        <span class="start-icon"></span>
+        <span>Start</span>
+      </button>
+      <div class="taskbar-tasks" id="taskbar-tasks"></div>
+      <div class="taskbar-clock" id="taskbar-clock">12:00 AM</div>
+    </div>
+
+    <!-- Start Menu -->
+    <div class="start-menu" id="start-menu">
+      <div class="start-menu-item" data-window="paint">Paint</div>
+      <div class="start-menu-item" data-window="about">About Me</div>
+      <div class="start-menu-item" data-window="writing">Writing</div>
+      <div class="start-menu-item" data-window="tinkering">Tinkering</div>
+      <div class="start-menu-item" data-window="readings">Readings</div>
+      <div class="start-menu-item" data-window="mixtapes">Mixtapes</div>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api" async></script>
+  <script src="scripts/main.js"></script>
+  <script src="scripts/paint.js"></script>
+  <script src="scripts/mixtapes.js"></script>
+</body>
+</html>

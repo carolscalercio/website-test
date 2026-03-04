@@ -1,0 +1,239 @@
+/* Microsoft 2000s Desktop - Paint Mockup */
+
+.paint-window {
+  width: 420px;
+  min-height: 380px;
+  left: 20px;
+  bottom: 50px;
+}
+
+.paint-window .window-titlebar {
+  cursor: move;
+}
+
+.paint-icon {
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ff0' d='M2 2h12v12H2z'/%3E%3Cpath fill='%23f00' d='M4 4h2v2H4zm6 0h2v2h-2z'/%3E%3Cpath fill='%23000' d='M6 6h4v6H6z'/%3E%3Cpath fill='%2300f' d='M5 8h6v2H5z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.paint-menubar {
+  height: 20px;
+  background: linear-gradient(180deg, #e0e0e0 0%, #c0c0c0 100%);
+  border-bottom: 2px solid #808080;
+  padding: 2px 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+.paint-menubar span {
+  padding: 2px 6px;
+  border-radius: 1px;
+  transition: all 0.1s ease;
+}
+
+.paint-menubar span:hover {
+  background: linear-gradient(180deg, #0a246a 0%, #003d99 100%);
+  color: white;
+  cursor: pointer;
+}
+
+.paint-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: #c0c0c0;
+  padding: 4px;
+}
+
+.paint-toolbar {
+  width: 44px;
+  background: linear-gradient(90deg, #d4d0c8 0%, #c0c0c0 100%);
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+  box-shadow: inset 1px 1px 0 rgba(0,0,0,0.1);
+}
+
+.paint-tool {
+  width: 24px;
+  height: 24px;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  background: linear-gradient(180deg, #e8e8e8 0%, #c0c0c0 100%);
+  cursor: pointer;
+  margin: 0 auto;
+  box-shadow: 1px 1px 0 #606060;
+  transition: all 0.1s ease;
+}
+
+.paint-tool:hover {
+  background: linear-gradient(180deg, #f0f0f0 0%, #d4d0c8 100%);
+  border-color: #e0e0e0 #909090 #909090 #e0e0e0;
+}
+
+.paint-tool.selected {
+  background: linear-gradient(180deg, #a0a0a0 0%, #808080 100%);
+  border-color: #606060 #e0e0e0 #e0e0e0 #606060;
+  box-shadow: inset 2px 2px 3px rgba(0,0,0,0.3);
+}
+
+/* Pencil: classic diagonal pencil with tip and eraser */
+.paint-tool[data-tool="pencil"] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f4a460' d='M4 20l10-10 4 4-10 10H4v-4z'/%3E%3Cpath fill='%23ffd700' d='M14 6l4-4 4 4-4 4-4-4z'/%3E%3Cpath fill='%23222' d='M14 6l4 4 2-2-4-4-2 2z'/%3E%3Cpath fill='%23c0c0c0' d='M18 2l4 4-2 2-4-4 2-2z'/%3E%3C/svg%3E") center/20px no-repeat #c0c0c0;
+}
+
+/* Brush: paintbrush with bristles and handle */
+.paint-tool[data-tool="brush"] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%238b4513' d='M7 14l2-2 7 7-2 2-7-7z'/%3E%3Cpath fill='%23000' d='M9 12l2 2 6-6-2-2-6 6zm4-4l2 2 2-2-2-2-2 2z'/%3E%3Cpath fill='%23633' d='M3 21h2l12-12-2-2L3 19v2z'/%3E%3C/svg%3E") center/20px no-repeat #c0c0c0;
+}
+
+/* Eraser: pink rubber block - classic rectangular eraser */
+.paint-tool[data-tool="eraser"] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='9' width='14' height='10' fill='%23ff69b4' stroke='%23c71585' stroke-width='1'/%3E%3Crect x='7' y='11' width='10' height='6' fill='%23ffb6c1'/%3E%3C/svg%3E") center/20px no-repeat #c0c0c0;
+}
+
+.paint-clear-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 4px 8px;
+  font-family: Tahoma, "MS Sans Serif", sans-serif;
+  font-size: 10px;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  background: linear-gradient(180deg, #e8e8e8 0%, #c0c0c0 100%);
+  cursor: pointer;
+  box-shadow: 1px 1px 0 #606060;
+}
+
+.paint-clear-btn:hover {
+  background: linear-gradient(180deg, #f0f0f0 0%, #d4d0c8 100%);
+}
+
+.paint-clear-btn:active {
+  background: linear-gradient(180deg, #a0a0a0 0%, #c0c0c0 100%);
+  box-shadow: inset 1px 1px 2px #606060;
+}
+
+.brush-sizes {
+  display: flex;
+  gap: 2px;
+  margin-top: 6px;
+  justify-content: center;
+}
+
+.brush-size-btn {
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  font-family: Tahoma, "MS Sans Serif", sans-serif;
+  font-size: 9px;
+  font-weight: bold;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  background: linear-gradient(180deg, #e8e8e8 0%, #c0c0c0 100%);
+  cursor: pointer;
+  box-shadow: 1px 1px 0 #606060;
+}
+
+.brush-size-btn:hover {
+  background: linear-gradient(180deg, #f0f0f0 0%, #d4d0c8 100%);
+}
+
+.brush-size-btn.active {
+  background: linear-gradient(180deg, #a0a0a0 0%, #808080 100%);
+  border-color: #606060 #e0e0e0 #e0e0e0 #606060;
+  box-shadow: inset 1px 1px 2px #606060;
+  color: white;
+}
+
+.paint-colors {
+  margin-top: 8px;
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+}
+
+.color-box {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #000;
+  cursor: pointer;
+}
+
+.color-box.foreground {
+  border: 2px solid #000;
+  z-index: 1;
+}
+
+.paint-canvas-container {
+  flex: 1;
+  background: #808080;
+  border: 3px solid;
+  border-color: #404040 #e0e0e0 #e0e0e0 #404040;
+  padding: 4px;
+  overflow: auto;
+  min-width: 0;
+  box-shadow: inset 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+#paint-canvas {
+  display: block;
+  background: white;
+  cursor: crosshair;
+  box-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.paint-palette {
+  background: linear-gradient(180deg, #d4d0c8 0%, #c0c0c0 100%);
+  border-top: 2px solid #808080;
+  padding: 4px 8px;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+.paint-palette-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.palette-color {
+  width: 16px;
+  height: 16px;
+  border: 2px solid;
+  border-color: #808080 #404040 #404040 #808080;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.palette-color:hover {
+  border-color: #000;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 1px #000;
+}
+
+.palette-color.selected {
+  border: 2px solid #000;
+  outline: 1px dashed #ff0;
+  outline-offset: -3px;
+  box-shadow: 0 0 0 1px #000;
+}
+
+.paint-statusbar {
+  height: 20px;
+  background: linear-gradient(180deg, #d4d0c8 0%, #c0c0c0 100%);
+  border-top: 2px solid #808080;
+  padding: 2px 8px;
+  font-size: 11px;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+}

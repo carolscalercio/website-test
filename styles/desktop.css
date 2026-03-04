@@ -1,0 +1,320 @@
+/* Microsoft 2000s Desktop - Desktop & Taskbar */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Tahoma, "MS Sans Serif", Geneva, sans-serif;
+  font-size: 11px;
+  overflow: hidden;
+  height: 100vh;
+  background: #008080;
+}
+
+.desktop {
+  width: 100%;
+  height: 100%;
+  /* Bliss-inspired hills + sky wallpaper */
+  background: 
+    /* Sky gradient */
+    linear-gradient(180deg, 
+      #87ceeb 0%, 
+      #b8d4e8 25%, 
+      #7ec8e3 50%,
+      #5eb3d6 75%,
+      #4a9fd4 100%
+    );
+  background-image: 
+    /* Hills - layered for depth */
+    radial-gradient(ellipse 120% 60% at 50% 95%, #72b26a 0%, #5a9b52 30%, transparent 70%),
+    radial-gradient(ellipse 100% 50% at 30% 98%, #6ba862 0%, #4d8c45 40%, transparent 65%),
+    radial-gradient(ellipse 90% 45% at 70% 97%, #7ab872 0%, #5a9b52 35%, transparent 60%),
+    /* Sky */
+    linear-gradient(180deg, #87ceeb 0%, #b8d4e8 20%, #7ec8e3 45%, #5eb3d6 70%, #4a9fd4 100%);
+  background-size: 100% 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Subtle cloud shapes for atmosphere */
+.desktop::before {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 10%;
+  width: 120px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.desktop::after {
+  content: "";
+  position: absolute;
+  top: 15%;
+  right: 15%;
+  width: 80px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+/* Desktop Icons */
+.desktop-icons {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 24px 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80px;
+  cursor: pointer;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.desktop-icon:hover {
+  background: rgba(0, 0, 128, 0.25);
+  border: 1px dotted #000080;
+}
+
+.desktop-icon:hover .icon-image {
+  transform: scale(1.05);
+}
+
+.desktop-icon:active .icon-label {
+  background: linear-gradient(180deg, #0a246a 0%, #003d99 100%);
+  color: white;
+  text-shadow: none;
+}
+
+.desktop-icon:active .icon-image {
+  transform: scale(0.98);
+}
+
+.icon-image {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 4px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 0.1s ease;
+}
+
+.icon-computer,
+.icon-document,
+.icon-folder,
+.icon-tinkering,
+.icon-mixtapes {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Computer: CRT monitor + tower - transparent SVG */
+.icon-computer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c0c0c0' d='M4 8h24v12H4z'/%3E%3Cpath fill='%2300ced1' d='M6 10h20v8H6z'/%3E%3Cpath fill='%23a0a0a0' d='M2 20h28v4H2z'/%3E%3Cpath fill='%23d0d0d0' d='M8 22h4v2H8zm12 0h4v2h-4z'/%3E%3Cpath fill='%23b0b0b0' d='M12 24h8v2h-8z'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Document: paper with folded corner - transparent SVG */
+.icon-document {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' stroke='%23888' stroke-width='1' d='M6 4h14l6 6v18H6V4z'/%3E%3Cpath fill='%23e8e8e8' d='M20 4v6h6'/%3E%3Cpath fill='none' stroke='%23333' stroke-width='0.5' d='M8 12h12M8 16h12M8 20h8'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Folder: yellow folder - transparent SVG */
+.icon-folder {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc000' stroke='%23b38600' stroke-width='1' d='M4 6h10l4 4h10v16H4V6z'/%3E%3Cpath fill='%23ffd54f' d='M4 6h10l2 2H4V6z'/%3E%3Cpath fill='%23fff' opacity='0.3' d='M6 10h18v2H6z'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Tinkering: globe with ethernet cable */
+.icon-tinkering {
+  background-image: url("../assets/icons/icon-tinkering.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Mixtapes */
+.icon-mixtapes {
+  background-image: url("../assets/icons/icon-mixtapes.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.icon-gear {
+  background: linear-gradient(135deg, #e0e0e0 0%, #c0c0c0 50%, #a8a8a8 100%);
+  border: 1px solid #808080;
+  border-radius: 50%;
+  box-shadow: 
+    inset 2px 2px 0 rgba(255,255,255,0.5),
+    inset -2px -2px 0 rgba(0,0,0,0.2),
+    2px 2px 0 #505050;
+}
+
+.icon-label {
+  color: white;
+  text-shadow: 
+    1px 1px 0 #000,
+    -1px -1px 0 rgba(0,0,0,0.5),
+    0 0 3px rgba(0,0,0,0.9);
+  text-align: center;
+  font-size: 11px;
+  padding: 2px 4px;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+/* Taskbar */
+.taskbar {
+  height: 30px;
+  background: linear-gradient(180deg, #0a246a 0%, #0054e3 30%, #0047d0 70%, #003d99 100%);
+  border-top: 2px solid #1a6af3;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 
+    0 -2px 4px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.start-button {
+  height: 100%;
+  min-width: 88px;
+  background: linear-gradient(180deg, #1a3a8a 0%, #0054e3 50%, #0a246a 100%);
+  border: none;
+  border-right: 1px solid #003d99;
+  color: white;
+  font-family: Tahoma, "MS Sans Serif", sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+  transition: background 0.15s ease;
+}
+
+.start-button:hover {
+  background: linear-gradient(180deg, #2a4a9a 0%, #1064f3 50%, #1a3a8a 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.start-button:active {
+  background: linear-gradient(180deg, #0a246a 0%, #003d99 100%);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.start-icon {
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.taskbar-tasks {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  overflow-x: auto;
+}
+
+.taskbar-task {
+  padding: 4px 12px;
+  background: linear-gradient(180deg, #1a3a8a 0%, #0054e3 50%, #0a246a 100%);
+  border: 1px solid #003d99;
+  color: white;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+  transition: all 0.15s ease;
+}
+
+.taskbar-task:hover {
+  background: linear-gradient(180deg, #2a4a9a 0%, #1064f3 50%, #1a3a8a 100%);
+}
+
+.taskbar-task.active {
+  background: linear-gradient(180deg, #0054e3 0%, #0a246a 100%);
+  border-color: #1a6af3;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.taskbar-clock {
+  padding: 0 12px;
+  color: white;
+  font-size: 11px;
+  border-left: 1px solid #003d99;
+}
+
+/* Start Menu */
+.start-menu {
+  position: fixed;
+  bottom: 30px;
+  left: 0;
+  width: 200px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+  display: none;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.start-menu.open {
+  display: flex;
+}
+
+.start-menu-item {
+  padding: 8px 16px;
+  font-family: Tahoma, "MS Sans Serif", sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  color: #000;
+  border: none;
+  background: transparent;
+  text-align: left;
+  transition: background 0.1s ease;
+}
+
+.start-menu-item:hover {
+  background: #0a246a;
+  color: white;
+}
